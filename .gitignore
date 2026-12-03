@@ -1,0 +1,8 @@
+# Historial y cachés de shell
+dotfiles/.config/zsh/zhistory
+dotfiles/.config/zsh/zcompdump*
+*.zwc
+*.bak
+*.swp
+*~
+.DS_Store

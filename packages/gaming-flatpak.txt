@@ -1,0 +1,6 @@
+# ==============================================================================
+# Aplicaciones Flatpak opcionales de gaming (módulo --gaming)
+# ==============================================================================
+com.heroicgameslauncher.hgl
+com.mojang.Minecraft
+org.vinegarhq.Sober

@@ -1,0 +1,49 @@
+# ==============================================================================
+# Paquetes DNF seleccionados para Fedora Workstation
+# Las líneas vacías y los comentarios (#) son ignorados por el instalador.
+# ==============================================================================
+
+# --- Shell y terminal ---
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+kitty
+fastfetch
+lsd
+bat
+ripgrep
+lazygit
+tree
+wl-clipboard
+xclip
+
+# --- Herramientas base y sistema ---
+git
+curl
+unzip
+zip
+rsync
+gnome-tweaks
+pipx
+
+# --- Navegadores y apps de escritorio ---
+brave-browser
+google-chrome-stable
+code
+antigravity
+discord
+telegram-desktop
+
+# --- Desarrollo y contenedores ---
+docker-ce
+docker-ce-cli
+containerd.io
+docker-compose-plugin
+podman
+podman-compose
+temurin-21-jdk
+maven
+nodejs
+php
+composer
+android-tools

@@ -1,0 +1,10 @@
+com.anydesk.Anydesk
+com.github.tchx84.Flatseal
+com.google.AndroidStudio
+com.mattjakeman.ExtensionManager
+com.protonvpn.www
+io.dbeaver.DBeaverCommunity
+io.missioncenter.MissionCenter
+io.podman_desktop.PodmanDesktop
+org.pipewire.Helvum
+org.pulseaudio.pavucontrol

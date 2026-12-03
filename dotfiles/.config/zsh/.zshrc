@@ -190,12 +190,12 @@ fastfetch
 # $HOME/.local/bin/colorscript -r
 
 # bun completions
-[ -s "/home/magutierrez/.bun/_bun" ] && source "/home/magutierrez/.bun/_bun"
+[ -s "/home/utech17/.bun/_bun" ] && source "/home/utech17/.bun/_bun"
 
 PATH=~/.console-ninja/.bin:$PATH
 
 # pnpm
-export PNPM_HOME="/home/magutierrez/.local/share/pnpm"
+export PNPM_HOME="/home/utech17/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;

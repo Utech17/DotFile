@@ -11,6 +11,9 @@ export TERMINAL='kitty'
 export BROWSER='brave'
 export HISTORY_IGNORE="(ls|cd|pwd|exit|sudo reboot|history|cd -|cd ..)"
 export ATAC_KEY_BINDINGS=$HOME/.config/atac/vim_key_bindings.toml
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
 # export ATAC_THEME=$HOME/.config/atac/pastel_dark_theme.toml
 
 if [ -d "$HOME/.bun/bin" ] ;
@@ -94,9 +97,9 @@ PS1=' %B%F{blue}󰣛%f%b %B%F{white}%n%f%b $(dir_icon)  %B%F{blue}%~%f%b %(?.%B%
 #  ┌─┐┬  ┬ ┬┌─┐┬┌┐┌┌─┐
 #  ├─┘│  │ ││ ┬││││└─┐
 #  ┴  ┴─┘└─┘└─┘┴┘└┘└─┘
-source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source ~/.zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+[ -f "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[ -f "/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[ -f "/usr/share/zsh-history-substring-search/zsh-history-substring-search.zsh" ] && source "/usr/share/zsh-history-substring-search/zsh-history-substring-search.zsh"
 
 
 bindkey '^[[A' history-substring-search-up
@@ -190,12 +193,12 @@ fastfetch
 # $HOME/.local/bin/colorscript -r
 
 # bun completions
-[ -s "/home/magutierrez/.bun/_bun" ] && source "/home/magutierrez/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 PATH=~/.console-ninja/.bin:$PATH
 
 # pnpm
-export PNPM_HOME="/home/magutierrez/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -213,9 +216,9 @@ export ANDROID_HOME=/opt/android-studio/sdk
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/tools/bin:$ANDROID_HOME/platform-tools
 
 export PATH="$PATH:/opt/android-studio/sdk/cmdline-tools/tools/bin"
-echo 'export ANDROID_HOME=/opt/android-studio/sdk
-export ANDROID_SDK_ROOT=/opt/android-studio/sdk
-export PATH="$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin"' >> ~/.zshrc
-export ANDROID_HOME=/opt/android-studio/sdk
-export ANDROID_SDK_ROOT=/opt/android-studio/sdk
-export PATH="$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin"
+export ANDROID_HOME="/opt/android-studio/sdk"
+export ANDROID_SDK_ROOT="/opt/android-studio/sdk"
+export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/cmdline-tools/tools/bin:$ANDROID_HOME/platform-tools"
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"

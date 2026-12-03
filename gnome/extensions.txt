@@ -1,0 +1,7 @@
+dash-to-dock@micxgx.gmail.com
+clipboard-indicator@tudmotu.com
+Vitals@CoreCoding.com
+blur-my-shell@aunetx
+Bluetooth-Battery-Meter@maniacx.github.com
+background-logo@fedorahosted.org
+appindicatorsupport@rgcjonas.gmail.com

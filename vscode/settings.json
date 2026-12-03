@@ -1,0 +1,57 @@
+{
+    "workbench.colorTheme": "One Dark Pro Mix",
+    "files.autoSave": "afterDelay",
+    "window.menuBarVisibility": "compact",
+    "CodeGPT.apiKey": "CodeGPT Plus",
+    "explorer.confirmDragAndDrop": false,
+    "vscode-pets.petSize": "large",
+    "vscode-pets.throwBallWithMouse": true,
+    "git.autofetch": true,
+    "debug.onTaskErrors": "debugAnyway",
+    "diffEditor.hideUnchangedRegions.enabled": true,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "editor.tabSize": 2,
+    "redhat.telemetry.enabled": true,
+    "workbench.iconTheme": "material-icon-theme",
+    "git.confirmSync": false,
+    "chat.instructionsFilesLocations": {
+      ".github/instructions": true,
+      ".claude/rules": true,
+      "~/.copilot/instructions": true,
+      "~/.claude/rules": true,
+      "/tmp/postman-collections-post-response.instructions.md": true,
+      "/tmp/postman-collections-pre-request.instructions.md": true,
+      "/tmp/postman-folder-post-response.instructions.md": true,
+      "/tmp/postman-folder-pre-request.instructions.md": true,
+      "/tmp/postman-http-request-post-response.instructions.md": true,
+      "/tmp/postman-http-request-pre-request.instructions.md": true
+    },
+    "database-client.autoSync": true,
+    "vscode_custom_css.imports": [
+        "file:///home/utech17/.var/app/com.visualstudio.code/data/vscode/extensions/brandonkirbyson.vscode-animations-2.0.7/dist/updateHandler.js"
+    ],
+    "animations.CursorAnimation": true,
+    "animations.UseCursorColorForCursorAnimation": true,
+    "vscode_vibrancy.forceFramelessWindow": true,
+    "vscode_vibrancy.opacity": 1,
+    "vscode_vibrancy.disableFramelessWindow": true,
+    "glassit.alpha": 1,
+    "workbench.settings.applyToAllProfiles": [
+      "glassit.alpha"
+    ],
+    "glassit.force_sway": true,
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "json.schemaDownload.trustedDomains": {
+      "https://schemastore.azurewebsites.net/": true,
+      "https://raw.githubusercontent.com/microsoft/vscode/": true,
+      "https://raw.githubusercontent.com/devcontainers/spec/": true,
+      "https://www.schemastore.org/": true,
+      "https://json.schemastore.org/": true,
+      "https://spec.openapis.org/": true,
+      "https://json-schema.org/": true,
+      "https://developer.microsoft.com/json-schemas/": true,
+      "https://biomejs.dev": true
+    }
+}
