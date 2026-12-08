@@ -31,8 +31,19 @@ cd ~/DotFile
 ./install.sh --packages --flatpak
 ./install.sh --vscode
 ./install.sh --phonebox --cleanyourtv
+./install.sh --antigravity-sync
 ./install.sh --gaming
 ```
+
+## Sincronización automática de Antigravity (casa ↔ trabajo)
+
+Tras instalar con `--antigravity-sync`, ejecuta **una sola vez** en cada PC Linux:
+
+```bash
+antigravity-sync setup <URL_DE_TU_REPO_PRIVADO_GIT>
+```
+
+Esto conecta tu repo Git privado (para reglas, agentes, plugins, MCP y `settings.json`) y autoriza Google Drive vía `rclone` (para `conversations/`, `brain/`, `knowledge/` y snapshot seguro de `conversation_summaries.db`), activando `systemd --user` al iniciar sesión, cada 15 minutos y al cerrar sesión.
 
 ## Actualizar el repositorio con tus cambios actuales
 

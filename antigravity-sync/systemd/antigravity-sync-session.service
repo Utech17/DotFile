@@ -1,0 +1,13 @@
+[Unit]
+Description=Antigravity Sync on session start (pull) and logout (push)
+After=network-online.target graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.local/bin/antigravity-sync pull
+ExecStop=%h/.local/bin/antigravity-sync push
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target

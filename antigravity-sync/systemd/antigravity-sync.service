@@ -1,0 +1,7 @@
+[Unit]
+Description=Antigravity periodic background sync
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/antigravity-sync auto
