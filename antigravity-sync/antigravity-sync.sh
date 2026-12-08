@@ -280,7 +280,8 @@ EOF
   systemctl --user daemon-reload || true
   systemctl --user enable --now antigravity-sync.timer antigravity-sync-session.service || true
 
-  log_info "Ejecutando primera sincronización..."
+  log_info "Sincronizando con el repositorio y Google Drive..."
+  cmd_pull
   cmd_push
   log_info "¡Listo! Sincronización automática activada (inicio de sesión, cada 15 min y cierre de sesión)."
 }
