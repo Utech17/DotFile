@@ -25,6 +25,8 @@ zip
 rsync
 gnome-tweaks
 pipx
+playerctl
+librsvg2-tools
 
 # --- Navegadores y apps de escritorio ---
 brave-browser
