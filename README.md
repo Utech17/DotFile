@@ -30,6 +30,7 @@ cd ~/DotFile
 ./install.sh --dotfiles --gnome
 ./install.sh --packages --flatpak
 ./install.sh --vscode
+./install.sh --phonebox --cleanyourtv
 ./install.sh --gaming
 ```
 

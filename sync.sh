@@ -111,6 +111,41 @@ sync_flatpak_apps() {
   fi
 }
 
+sync_phonebox() {
+  if [[ ! -f "$HOME/.config/PhoneBox/config.json" ]]; then
+    return 0
+  fi
+
+  log_info "Exportando configuración sanitizada e iconos de PhoneBox..."
+  mkdir -p "$REPO_ROOT/phonebox/icons"
+  cp -u "$HOME/.config/PhoneBox/icons"/* "$REPO_ROOT/phonebox/icons"/ 2>/dev/null || true
+
+  python3 - "$HOME/.config/PhoneBox/config.json" "$REPO_ROOT/phonebox/config.json" "$HOME" <<'PYEOF'
+import json, sys
+
+src, dst, home_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+SENSITIVE = ("token", "secret", "password", "apikey", "api_key", "immichkey", "webhook")
+
+def sanitize(obj):
+    if isinstance(obj, dict):
+        return {
+            k: ("" if any(s in k.lower() for s in SENSITIVE) and isinstance(v, str) else sanitize(v))
+            for k, v in obj.items()
+        }
+    if isinstance(obj, list):
+        return [sanitize(i) for i in obj]
+    if isinstance(obj, str):
+        return obj.replace(home_dir, "__HOME__")
+    return obj
+
+with open(src) as f:
+    data = json.load(f)
+with open(dst, "w") as f:
+    json.dump(sanitize(data), f, indent=2, ensure_ascii=False)
+    f.write("\n")
+PYEOF
+}
+
 main() {
   log_section "Sincronizando estado actual del sistema hacia DotFile"
   sync_dotfiles
@@ -119,6 +154,7 @@ main() {
   sync_gnome_dconf
   sync_vscode
   sync_flatpak_apps
+  sync_phonebox
   log_success "Sincronización completa. Revisa 'git status' y 'git diff' antes de hacer commit."
 }
 

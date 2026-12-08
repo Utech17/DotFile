@@ -23,20 +23,22 @@ Uso: ./install.sh [OPCIONES]
 Sin opciones ejecuta --all (instalación completa).
 
 Opciones:
-  --all         Ejecuta todos los módulos base en orden (sin gaming)
-  --packages    Configura repositorios DNF de terceros e instala paquetes
-  --flatpak     Configura Flathub e instala aplicaciones Flatpak
-  --dotfiles    Instala Oh-My-Zsh, enlaza dotfiles y configura Zsh
-  --gnome       Copia fondos, instala extensiones GNOME y carga dconf
-  --vscode      Aplica settings.json e instala extensiones de VS Code
-  --gaming      (Opcional) Instala juegos y utilidades gaming (Steam, MangoHud, Heroic, etc.)
-  --dry-run     Simula todas las acciones sin modificar el sistema
-  -h, --help    Muestra esta ayuda
+  --all          Ejecuta todos los módulos base en orden (sin gaming)
+  --packages     Configura repositorios DNF de terceros e instala paquetes
+  --flatpak      Configura Flathub e instala aplicaciones Flatpak
+  --dotfiles     Instala Oh-My-Zsh, enlaza dotfiles y configura Zsh
+  --gnome        Copia fondos, instala extensiones GNOME y carga dconf
+  --vscode       Aplica settings.json e instala extensiones de VS Code
+  --phonebox     Instala PhoneBoxAgent, config sanitizada, iconos y servicio systemd
+  --cleanyourtv  Clona CleanYourTV, crea venv Python e instala scripts Sansui (tv-sala)
+  --gaming       (Opcional) Instala juegos y utilidades gaming (Steam, MangoHud, Heroic, etc.)
+  --dry-run      Simula todas las acciones sin modificar el sistema
+  -h, --help     Muestra esta ayuda
 EOF
 }
 
 register_all_modules() {
-  SELECTED_MODULES=("01_packages" "02_flatpak" "03_dotfiles" "04_gnome" "05_vscode")
+  SELECTED_MODULES=("01_packages" "02_flatpak" "03_dotfiles" "04_gnome" "05_vscode" "07_phonebox" "08_cleanyourtv")
 }
 
 parse_arguments() {
@@ -47,15 +49,17 @@ parse_arguments() {
 
   while [[ "$#" -gt 0 ]]; do
     case "$1" in
-      --all)      register_all_modules ;;
-      --packages) SELECTED_MODULES+=("01_packages") ;;
-      --flatpak)  SELECTED_MODULES+=("02_flatpak") ;;
-      --dotfiles) SELECTED_MODULES+=("03_dotfiles") ;;
-      --gnome)    SELECTED_MODULES+=("04_gnome") ;;
-      --vscode)   SELECTED_MODULES+=("05_vscode") ;;
-      --gaming)   SELECTED_MODULES+=("06_gaming") ;;
-      --dry-run)  DRY_RUN="true" ;;
-      -h|--help)  print_usage; exit 0 ;;
+      --all)         register_all_modules ;;
+      --packages)    SELECTED_MODULES+=("01_packages") ;;
+      --flatpak)     SELECTED_MODULES+=("02_flatpak") ;;
+      --dotfiles)    SELECTED_MODULES+=("03_dotfiles") ;;
+      --gnome)       SELECTED_MODULES+=("04_gnome") ;;
+      --vscode)      SELECTED_MODULES+=("05_vscode") ;;
+      --gaming)      SELECTED_MODULES+=("06_gaming") ;;
+      --phonebox)    SELECTED_MODULES+=("07_phonebox") ;;
+      --cleanyourtv) SELECTED_MODULES+=("08_cleanyourtv") ;;
+      --dry-run)     DRY_RUN="true" ;;
+      -h|--help)     print_usage; exit 0 ;;
       *)
         log_error "Opción desconocida: $1"
         print_usage

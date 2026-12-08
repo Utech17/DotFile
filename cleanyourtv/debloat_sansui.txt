@@ -1,0 +1,29 @@
+# Sansui AI SMART TV (Skyworth beomil, MediaTek), Android 14 Google TV
+# Debloat seguro: solo procesos en segundo plano, telemetría y anuncios.
+# Tu launcher original de Google TV y tus apps quedan intactos.
+
+# Telemetría y rastreadores de Skyworth/fabricante
+com.smartdevice.recordactivation
+com.smartdevice.aftersale
+com.google.android.feedback
+com.android.tv.feedbackconsent
+
+# Publicidad y personalización en segundo plano de Android
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+
+# Recomendaciones de venta y anuncios de la pantalla de inicio
+com.smartdevice.recommendation
+com.smartdevice.leanbacklauncher.customizer
+
+# Servicios innecesarios en segundo plano
+fusion.android.tv.demo
+com.Smartdevice.emanual
+com.android.healthconnect.controller
+com.android.health.connect.backuprestore
+com.google.android.play.games
+com.google.android.marvin.talkback
+
+# Asistente de voz (el control remoto no tiene micrófono)
+com.google.android.katniss
