@@ -61,10 +61,33 @@ set_zsh_as_default_shell() {
   log_success "Shell por defecto cambiado a $zsh_path"
 }
 
+install_zsh_plugin_repo() {
+  local plugin_name="$1"
+  local repo_url="$2"
+  local target_dir="$HOME/.local/share/zsh/plugins/$plugin_name"
+
+  if [[ -d "$target_dir/.git" ]]; then
+    log_info "Plugin Zsh ya instalado: $plugin_name"
+    return 0
+  fi
+
+  log_info "Instalando plugin Zsh: $plugin_name..."
+  run_command_or_simulate mkdir -p "$(dirname "$target_dir")"
+  run_command_or_simulate git clone --depth 1 "$repo_url" "$target_dir"
+  log_success "Plugin Zsh instalado: $plugin_name"
+}
+
+install_zsh_plugins() {
+  install_zsh_plugin_repo "zsh-autosuggestions" "https://github.com/zsh-users/zsh-autosuggestions.git"
+  install_zsh_plugin_repo "zsh-syntax-highlighting" "https://github.com/zsh-users/zsh-syntax-highlighting.git"
+  install_zsh_plugin_repo "zsh-history-substring-search" "https://github.com/zsh-users/zsh-history-substring-search.git"
+}
+
 run_module_dotfiles() {
   log_section "Módulo 03: Dotfiles y entorno Zsh"
 
   install_oh_my_zsh_if_missing
+  install_zsh_plugins
   link_home_dotfiles
   link_xdg_config_directories
   set_zsh_as_default_shell

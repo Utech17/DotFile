@@ -97,13 +97,28 @@ PS1=' %B%F{blue}󰣛%f%b %B%F{white}%n%f%b $(dir_icon)  %B%F{blue}%~%f%b %(?.%B%
 #  ┌─┐┬  ┬ ┬┌─┐┬┌┐┌┌─┐
 #  ├─┘│  │ ││ ┬││││└─┐
 #  ┴  ┴─┘└─┘└─┘┴┘└┘└─┘
-[ -f "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-[ -f "/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-[ -f "/usr/share/zsh-history-substring-search/zsh-history-substring-search.zsh" ] && source "/usr/share/zsh-history-substring-search/zsh-history-substring-search.zsh"
+_load_zsh_plugin() {
+  local plugin_name="$1"
+  local user_file="$HOME/.local/share/zsh/plugins/$plugin_name/$plugin_name.zsh"
+  local sys_file="/usr/share/$plugin_name/$plugin_name.zsh"
 
+  if [[ -f "$user_file" ]]; then
+    source "$user_file"
+  elif [[ -f "$sys_file" ]]; then
+    source "$sys_file"
+  fi
+}
 
-bindkey '^[[A' history-substring-search-up
-bindkey '^[[B' history-substring-search-down
+_load_zsh_plugin "zsh-autosuggestions"
+_load_zsh_plugin "zsh-syntax-highlighting"
+_load_zsh_plugin "zsh-history-substring-search"
+
+if (( $+widgets[history-substring-search-up] )); then
+  bindkey '^[[A' history-substring-search-up
+  bindkey '^[[B' history-substring-search-down
+  bindkey '^[OA' history-substring-search-up
+  bindkey '^[OB' history-substring-search-down
+fi
 
 #  ┌─┐┬ ┬┌─┐┌┐┌┌─┐┌─┐  ┌┬┐┌─┐┬─┐┌┬┐┬┌┐┌┌─┐┬  ┌─┐  ┌┬┐┬┌┬┐┬  ┌─┐
 #  │  ├─┤├─┤││││ ┬├┤    │ ├┤ ├┬┘│││││││├─┤│  └─┐   │ │ │ │  ├┤ 
